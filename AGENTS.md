@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## HIMS Out-Patient module
+- Screens are data-driven: field definitions in src/lib/op-screens.ts, rendered by src/components/hims/ScreenForm.tsx at /op/$screen. Why: 12 similar forms share one renderer.
+- Bill math lives in src/lib/op-calc.ts with tests in src/test/op-calc.test.ts. Why: keep money rules testable.
+- Records are in-memory (src/lib/op-store.ts) until Lovable Cloud is added. Why: user hasn't chosen persistence yet.
